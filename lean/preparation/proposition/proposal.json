@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For an integer $n\\ge 3$, let $G_{2,n}$ have vertex set $\\mathbb{Z}^2$, with two distinct vertices adjacent when their sup-norm distance is at most $n$.",
+      "id": "graph-and-radius",
+      "lean_fragment": "          max (q.1 - p.1).natAbs (q.2 - p.2).natAbs ≤ n).card\n  ∀ n : ℕ, 3 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A core is a finite nonempty set of vertices in which every vertex has at least as many neighbors inside the set as outside it. Equivalently, a finite nonempty $S\\subseteq\\mathbb{Z}^2$ is a core if and only if for each $p\\in S$,\n$$\n\\lvert S\\cap (p+[-n,n]^2)\\rvert \\ge 2n^2+2n+1.\n$$",
+      "id": "core-and-closed-square",
+      "lean_fragment": "  let isCore (n : ℕ) (S : Finset (ℤ × ℤ)) : Prop :=\n    S.Nonempty ∧\n      ∀ p ∈ S, 2 * n * n + 2 * n + 1 ≤\n        (S.filter fun q =>\n          max (q.1 - p.1).natAbs (q.2 - p.2).natAbs ≤ n).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $D_n$ contain one vector from each opposite pair of primitive vectors $d=(a,b)\\in\\mathbb{Z}^2$ with $0<\\lVert d\\rVert_\\infty\\le n$, where primitive means $\\gcd(|a|,|b|)=1$.",
+      "id": "primitive-directions",
+      "lean_fragment": "    let directions : Finset (ℤ × ℤ) :=\n      ((Finset.Icc (0 : ℤ) (n : ℤ)) ×ˢ Finset.Icc (-(n : ℤ)) (n : ℤ)).filter fun d =>\n        (0 < d.1 ∨ 0 < d.2) ∧ d.1.natAbs.Coprime d.2.natAbs",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Put $k_d=\\lfloor n/\\lVert d\\rVert_\\infty\\rfloor$ and let\n$$\nH_n=\\sum_{d\\in D_n}[0,k_d d]\n$$\nbe the Minkowski sum of these real line segments.",
+      "id": "zonotope",
+      "lean_fragment": "    let generator (d : ℤ × ℤ) : ℤ × ℤ :=\n      (n / max d.1.natAbs d.2.natAbs : ℕ) • d\n    let hull : Set (ℝ × ℝ) :=\n      ∑ d ∈ directions, segment ℝ 0 (embed (generator d))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Mehrdad conjectures that for every integer $n\\ge 3$ there exist a core $S$ of $G_{2,n}$ and a lattice vector $t\\in\\mathbb{Z}^2$ such that\n$$\n\\operatorname{conv}_{\\mathbb{R}}(S)=t+H_n",
+      "id": "translated-real-hull",
+      "lean_fragment": "    ∃ S : Finset (ℤ × ℤ), ∃ t : ℤ × ℤ,\n      isCore n S ∧\n        convexHull ℝ (embed '' (↑S : Set (ℤ × ℤ))) = {embed t} + hull ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "|S|\\le |T| \\quad\\text{for every core }T\\text{ of }G_{2,n}.",
+      "id": "global-cardinality-minimum",
+      "lean_fragment": "          ∀ T : Finset (ℤ × ℤ), isCore n T → S.card ≤ T.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Reversing a generator representative translates $H_n$ by a lattice vector, so the conjecture is independent of the choice of representatives. The Lean target chooses $a>0$ or $a=0<b$.",
+      "id": "choice-of-representatives",
+      "lean_fragment": "      ((Finset.Icc (0 : ℤ) (n : ℤ)) ×ˢ Finset.Icc (-(n : ℤ)) (n : ℤ)).filter fun d =>\n        (0 < d.1 ∨ 0 < d.2) ∧ d.1.natAbs.Coprime d.2.natAbs",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-201b0c2d2dfcfbecb9062862ac7c72ce70c89e6e",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement uses finite lattice sets with the closed square majority count. It asks for a core of smallest cardinality in the whole planar lattice graph whose real convex hull is an integer translate of the designated zonotope, at every integer radius from three onward.",
+      "credit": "Navid Mehrdad posed this conjecture in the second subsection of Section Seven, on page seventeen of his 2026 preprint. His zonotope summand theorem and full planar hull construction establish the geometric constraint and feasibility used to state the problem.",
+      "motivation": "A core must retain enough neighbours at every selected lattice point. The paper proves that every core hull has a designated zonotope as a Minkowski summand, which raises the question whether that hull already supports a core of globally minimum size.",
+      "statement": "For an integer $n\\ge 3$, let $G_{2,n}$ have vertex set $\\mathbb{Z}^2$, with two distinct vertices adjacent when their sup-norm distance is at most $n$. A core is a finite nonempty set of vertices in which every vertex has at least as many neighbors inside the set as outside it. Equivalently, a finite nonempty $S\\subseteq\\mathbb{Z}^2$ is a core if and only if for each $p\\in S$,\n$$\n\\lvert S\\cap (p+[-n,n]^2)\\rvert \\ge 2n^2+2n+1.\n$$\n\nLet $D_n$ contain one vector from each opposite pair of primitive vectors $d=(a,b)\\in\\mathbb{Z}^2$ with $0<\\lVert d\\rVert_\\infty\\le n$, where primitive means $\\gcd(|a|,|b|)=1$. Put $k_d=\\lfloor n/\\lVert d\\rVert_\\infty\\rfloor$ and let\n$$\nH_n=\\sum_{d\\in D_n}[0,k_d d]\n$$\nbe the Minkowski sum of these real line segments.\n\nMehrdad conjectures that for every integer $n\\ge 3$ there exist a core $S$ of $G_{2,n}$ and a lattice vector $t\\in\\mathbb{Z}^2$ such that\n$$\n\\operatorname{conv}_{\\mathbb{R}}(S)=t+H_n\n\\qquad\\text{and}\\qquad\n|S|\\le |T| \\quad\\text{for every core }T\\text{ of }G_{2,n}.\n$$",
+      "title": "Mehrdad’s minimum hull conjecture for planar lattice cores"
+    },
+    "zh": {
+      "contribution": "形式化用有限格点集与包含中心的闭正方形计数来表达核心。对每个至少为三的整数半径，命题要求存在一个全局点数最小的核心，其实凸包恰为指定带状多面体的格点平移。",
+      "credit": "Navid Mehrdad 在其二〇二六年预印本第十七页第七节第二小节提出这一猜想。他在同一论文中证明了凸包的闵可夫斯基加项定理，以及指定平面凸包内的全体格点构成核心。",
+      "motivation": "平面格图中的核心要求每个选中格点保有足够的内部邻点。作者证明每个核心的凸包都有同一个指定带状多面体作为闵可夫斯基加项，进而询问这个凸包是否已经容得下全局点数最少的核心。",
+      "statement": "对整数 $n\\ge 3$，令 $G_{2,n}$ 为以 $\\mathbb{Z}^2$ 为顶点集的图。两个不同顶点的无穷范数距离至多为 $n$ 时，它们相邻。核心是有限非空顶点集，其中每个顶点在集合内的邻点数至少等于它在集合外的邻点数。等价地，有限非空集 $S\\subseteq\\mathbb{Z}^2$ 是核心，当且仅当每个 $p\\in S$ 都满足\n$$\n\\lvert S\\cap (p+[-n,n]^2)\\rvert \\ge 2n^2+2n+1.\n$$\n\n对每一对满足 $0<\\lVert d\\rVert_\\infty\\le n$ 的互为相反向量的本原格向量 $d=(a,b)\\in\\mathbb{Z}^2$，选一个代表元，组成 $D_n$。本原指 $\\gcd(|a|,|b|)=1$。令 $k_d=\\lfloor n/\\lVert d\\rVert_\\infty\\rfloor$，将相应实线段作闵可夫斯基和，得到\n$$\nH_n=\\sum_{d\\in D_n}[0,k_d d].\n$$\n\nMehrdad 猜想，对每个整数 $n\\ge 3$，存在 $G_{2,n}$ 的一个核心 $S$ 和一个格向量 $t\\in\\mathbb{Z}^2$，使得\n$$\n\\operatorname{conv}_{\\mathbb{R}}(S)=t+H_n\n$$\n且对 $G_{2,n}$ 的每个核心 $T$ 都有 $|S|\\le |T|$。",
+      "title": "Mehrdad 的平面格图最小核心凸包猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-231003-3532-MehrdadPlanarMinimumHullConjecture",
+  "review_scope": {
+    "boundary_cases": "The radius three case is included. Closed square boundaries and the centre contribute to the count. The upper norm boundary and the positive vertical direction occur in the representative set, and the zero direction is excluded.",
+    "correspondence": {
+      "conclusion": "There are a core and a lattice translation whose real convex hull equality holds and whose cardinality is at most the cardinality of every competing core in the entire graph.",
+      "correspondence": "The target takes the radius as a natural number above the same threshold. A finite set represents each core in the integer lattice, its image under the coordinate inclusion has the prescribed real hull, and universal cardinality comparison expresses global minimum.",
+      "definitions": "Definition One dot One and Equation Two give the finite nonempty core and the closed neighbourhood count. Equation Three gives the real Minkowski sum using primitive directions modulo sign and the floored ratio of radius to direction norm.",
+      "hypotheses": "The graph is the planar integer lattice graph at integral radius at least three. Every tested core is finite and nonempty and obeys the same local majority threshold at every one of its points.",
+      "reviewer": "site-review-2GmQYAnL-mirfI2x7zlzQUUXqXGEt194a__pWSWoHYU",
+      "scope": "The statement covers exactly the minimum hull conjecture. The paper's thin ring, the tube inequality, and the fixed radius certificate questions have separately stated mathematical obligations.",
+      "source_statement": "Conjecture Seven dot Four on page seventeen of the fixed first version of Mehrdad's paper asks for some minimum planar core with hull a lattice translate of the specified zonotope at every radius at least three."
+    },
+    "dependencies": "Mathlib supplies integer and real products, finite sets, their cardinalities, segments, convex hulls and pointwise set addition. The paper supplies the mathematical definitions and the context for the conjecture.",
+    "domains": "The radius and cardinalities are natural numbers, which accommodate all permitted integer radii. The points, direction vectors and translations are integer pairs. Segments, Minkowski addition and the convex hull are formed in the real plane.",
+    "nonvacuity": "The core predicate explicitly requires a nonempty finite set. Corollary Five dot Three constructs a core from all the lattice points of the planar zonotope for each permitted radius, so the competitors form a nonempty class.",
+    "preparer": "site-publication-201b0c2d2dfcfbecb9062862ac7c72ce70c89e6e",
+    "reviewer": "site-review-2GmQYAnL-mirfI2x7zlzQUUXqXGEt194a__pWSWoHYU",
+    "source_sha256": "c468e10a28e76b4cee06c0ff50231d64af47d06d5cbe7d438e1965fb19fb956e",
+    "target_digest": "2b21b7d52a3875e2fac49e500b3b1fa617afe95e6ec1a7c42421aaf898cf3cd3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Navid Mehrdad"
+    ],
+    "locator": "Conjecture Seven dot Four, titled A minimum hull suffices, on page seventeen in Section Seven, subsection Two.",
+    "path": "README.md",
+    "prior_credit": "Navid Mehrdad proposed the conjecture and proved that the designated zonotope is a Minkowski summand of every core hull.",
+    "revision": "201b0c2d2dfcfbecb9062862ac7c72ce70c89e6e",
+    "sha256": "c468e10a28e76b4cee06c0ff50231d64af47d06d5cbe7d438e1965fb19fb956e"
+  },
+  "source_digest": "c468e10a28e76b4cee06c0ff50231d64af47d06d5cbe7d438e1965fb19fb956e",
+  "sources": {
+    "README.md": {
+      "sha256": "c468e10a28e76b4cee06c0ff50231d64af47d06d5cbe7d438e1965fb19fb956e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Pointwise\n\ndef wishpool_target_prop : Prop :=\n  let embed (p : ℤ × ℤ) : ℝ × ℝ := ((p.1 : ℝ), (p.2 : ℝ))\n  let isCore (n : ℕ) (S : Finset (ℤ × ℤ)) : Prop :=\n    S.Nonempty ∧\n      ∀ p ∈ S, 2 * n * n + 2 * n + 1 ≤\n        (S.filter fun q =>\n          max (q.1 - p.1).natAbs (q.2 - p.2).natAbs ≤ n).card\n  ∀ n : ℕ, 3 ≤ n →\n    let directions : Finset (ℤ × ℤ) :=\n      ((Finset.Icc (0 : ℤ) (n : ℤ)) ×ˢ Finset.Icc (-(n : ℤ)) (n : ℤ)).filter fun d =>\n        (0 < d.1 ∨ 0 < d.2) ∧ d.1.natAbs.Coprime d.2.natAbs\n    let generator (d : ℤ × ℤ) : ℤ × ℤ :=\n      (n / max d.1.natAbs d.2.natAbs : ℕ) • d\n    let hull : Set (ℝ × ℝ) :=\n      ∑ d ∈ directions, segment ℝ 0 (embed (generator d))\n    ∃ S : Finset (ℤ × ℤ), ∃ t : ℤ × ℤ,\n      isCore n S ∧\n        convexHull ℝ (embed '' (↑S : Set (ℤ × ℤ))) = {embed t} + hull ∧\n          ∀ T : Finset (ℤ × ℤ), isCore n T → S.card ≤ T.card\n",
+    "state": "preparing",
+    "target_digest": "2b21b7d52a3875e2fac49e500b3b1fa617afe95e6ec1a7c42421aaf898cf3cd3"
+  },
+  "target_id": "proposition"
+}
