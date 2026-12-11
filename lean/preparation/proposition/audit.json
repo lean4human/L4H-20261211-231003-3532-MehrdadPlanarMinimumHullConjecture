@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The filter uses a non-strict upper bound and admits the centre once, as Equation Two prescribes.",
+      "clause": "graph-and-radius",
+      "conclusion": "The distance filter implements the closed neighbourhood used for core counting on the source graph.",
+      "definitions": "The larger absolute coordinate difference is the sup norm of the lattice displacement between the two points.",
+      "dependencies": "Absolute values on integer coordinate differences and the natural maximum implement the distance test.",
+      "hypotheses": "The lower bound of three selects exactly the allowed positive integer radii. The ambient vertex domain is the integer plane.",
+      "nonvacuity": "Radius three satisfies the guard and the finite lattice neighbourhood contains the centre at each selected vertex.",
+      "quantifiers": "The radius is universally quantified once and it governs both the designated and every competing core.",
+      "scope_and_credit": "Mehrdad defines the lattice graph and its closed neighbourhood in Section One, and specializes it in Conjecture Seven dot Four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set is explicitly excluded, and equality at the majority threshold is accepted as in the source.",
+      "clause": "core-and-closed-square",
+      "conclusion": "Adding the centre to the internal neighbour count gives exactly twice the radius squared plus twice the radius plus one as the threshold.",
+      "definitions": "The finite support and nonempty condition implement the source definition. The filtered cardinality includes the point being tested.",
+      "dependencies": "Finite set filtering and cardinality express the overlap with the closed square without imposing a connectedness assumption.",
+      "hypotheses": "With degree four times the radius times one more than the radius, local majority requires at least half that number of adjacent points inside.",
+      "nonvacuity": "The centre is distinct from every adjacent vertex. The full planar hull provides an actual core by Corollary Five dot Three.",
+      "quantifiers": "Every point in the candidate set is tested, and the identical predicate is applied to each competing set.",
+      "scope_and_credit": "This is Definition One dot One and Equation Two of Mehrdad's paper in their planar specialization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive horizontal and vertical primitive vectors are included, the zero vector is excluded, and the upper norm boundary is included.",
+      "clause": "primitive-directions",
+      "conclusion": "Each opposite pair contributes exactly the member with positive first coordinate, or positive second coordinate when the first is zero.",
+      "definitions": "Coprimality of the absolute coordinates expresses primitivity, and the product of closed coordinate intervals enforces the norm bound.",
+      "dependencies": "The interval finsets and the coprimality test use natural absolute values without losing the signs of representatives.",
+      "hypotheses": "The first coordinate is already nonnegative before filtering, so positivity of either coordinate chooses the intended sign.",
+      "nonvacuity": "The two coordinate unit vectors satisfy the filter for every radius in the conjecture, and every included norm is positive.",
+      "quantifiers": "The finset considers every primitive direction of positive norm at most the chosen radius, once modulo sign.",
+      "scope_and_credit": "Equation Three allows any choice of a single representative per opposite pair. The Lean filter fixes one explicit convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A direction of norm equal to the radius has scale one, and each closed segment contains both of its endpoints.",
+      "clause": "zonotope",
+      "conclusion": "The finite sum uses pointwise set addition of real segments, which is precisely the stated Minkowski sum.",
+      "definitions": "Natural division by the positive sup norm is the floor of the ratio. Scalar multiplication gives the integral endpoint before its real inclusion.",
+      "dependencies": "The real coordinate inclusion and Mathlib's real segments and pointwise addition suffice to define the source zonotope.",
+      "hypotheses": "The direction filter ensures the denominator is positive and at most the radius, so every selected scale is positive.",
+      "nonvacuity": "The zero endpoint on every segment makes their sum nonempty, and the finite generator collection makes the sum bounded.",
+      "quantifiers": "For each selected direction at the given radius the summation takes one real segment with the prescribed endpoints.",
+      "scope_and_credit": "The mathematical construction is Mehrdad's Equation Three in the planar case with the raw generator sum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The translation may be zero or have negative coordinates, and the equality permits lattice sites in the hull outside the selected core.",
+      "clause": "translated-real-hull",
+      "conclusion": "The equality identifies the entire real convex hull with the translated zonotope in both directions.",
+      "definitions": "The coordinate inclusion takes lattice points into the real plane. Adding the singleton image of the integer vector effects the stated translation.",
+      "dependencies": "Mathlib convex hull over the reals and pointwise addition of the singleton implement the affine geometry in the statement.",
+      "hypotheses": "The witness is a finite nonempty set that satisfies the same closed square majority predicate as the source.",
+      "nonvacuity": "The full zonotope lattice set is a core by Corollary Five dot Three, and Proposition Three dot Six identifies its convex hull by containment.",
+      "quantifiers": "After fixing each allowed radius the target chooses a single core and a single integer vector witnessing the real convex hull equality.",
+      "scope_and_credit": "This is the hull condition in Mehrdad's Conjecture Seven dot Four with lattice translation exactly as stated.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal cardinalities of different cores are allowed. The target makes no uniqueness assertion and includes competitors with other hulls.",
+      "clause": "global-cardinality-minimum",
+      "conclusion": "The witness has no more points than any core, giving the global minimum by cardinality.",
+      "definitions": "The cardinality of the Finset is the number of selected lattice vertices, which is the objective of Definition One dot One.",
+      "dependencies": "The ordering of natural cardinalities supplies the comparison. There is no bounding window or solver assumption in the target.",
+      "hypotheses": "A competing set may lie anywhere in the planar graph. Its only premise is that it satisfies the core predicate for that radius.",
+      "nonvacuity": "The witness itself is an admissible competitor by its core hypothesis, and the paper also exhibits feasible cores.",
+      "quantifiers": "For the same existential witness, every finite lattice set satisfying the core predicate is included in the cardinality comparison.",
+      "scope_and_credit": "Mehrdad defines minimum by cardinality on page one and asserts existence with the designated hull in Conjecture Seven dot Four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The rule also applies to horizontal and vertical generators, whose endpoints are lattice points.",
+      "clause": "choice-of-representatives",
+      "conclusion": "The sum changes by a lattice shift that can be absorbed into the existential translation of the convex hull condition.",
+      "definitions": "Replacing one generator by its negative shifts its segment by the negative of its integral endpoint.",
+      "dependencies": "Finite pointwise addition combines the individual segment shifts into a translation by an integer pair.",
+      "hypotheses": "The replacement preserves direction norm and primitivity, so the scale remains the same integer.",
+      "nonvacuity": "There is exactly one valid choice under the displayed coordinate convention in every eligible opposite pair.",
+      "quantifiers": "The convention fixes representatives at each radius, and the conjecture permits any lattice translate of the resulting sum.",
+      "scope_and_credit": "Mehrdad records independence of representative choice immediately following Equation Three on page two.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "21cd02c1cccdee1a98cc9780c80c81e237e95b3e252eb180afe422e8c1d8a2dc",
+  "repository": "lean4human/L4H-20261211-231003-3532-MehrdadPlanarMinimumHullConjecture",
+  "reviewer_operation": "site-review-2GmQYAnL-mirfI2x7zlzQUUXqXGEt194a__pWSWoHYU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript recovers the graph, finite core, closed square count and zonotope from Definition One dot One and Equations Two and Three. The target applies the graph and core definitions at every integer radius allowed by Conjecture Seven dot Four and requires both an exact real convex hull equality up to lattice translation and a global comparison with every competing core. Each condition is anchored to the frozen source and Lean bytes.",
+  "source_digest": "c468e10a28e76b4cee06c0ff50231d64af47d06d5cbe7d438e1965fb19fb956e",
+  "target_id": "proposition"
+}
