@@ -24,6 +24,30 @@
           "value": "猜想问的是，半径至少为三时，在指定带状多面体内最小化核心点数，是否总能达到全局最小点数。"
         }
       },
+      "review": {
+        "boundary_cases": "The radius three case is included. Closed square boundaries and the centre contribute to the count. The upper norm boundary and the positive vertical direction occur in the representative set, and the zero direction is excluded.",
+        "correspondence": {
+          "conclusion": "There are a core and a lattice translation whose real convex hull equality holds and whose cardinality is at most the cardinality of every competing core in the entire graph.",
+          "correspondence": "The target takes the radius as a natural number above the same threshold. A finite set represents each core in the integer lattice, its image under the coordinate inclusion has the prescribed real hull, and universal cardinality comparison expresses global minimum.",
+          "definitions": "Definition One dot One and Equation Two give the finite nonempty core and the closed neighbourhood count. Equation Three gives the real Minkowski sum using primitive directions modulo sign and the floored ratio of radius to direction norm.",
+          "hypotheses": "The graph is the planar integer lattice graph at integral radius at least three. Every tested core is finite and nonempty and obeys the same local majority threshold at every one of its points.",
+          "reviewer": "site-review-2GmQYAnL-mirfI2x7zlzQUUXqXGEt194a__pWSWoHYU",
+          "scope": "The statement covers exactly the minimum hull conjecture. The paper's thin ring, the tube inequality, and the fixed radius certificate questions have separately stated mathematical obligations.",
+          "source_statement": "Conjecture Seven dot Four on page seventeen of the fixed first version of Mehrdad's paper asks for some minimum planar core with hull a lattice translate of the specified zonotope at every radius at least three."
+        },
+        "dependencies": "Mathlib supplies integer and real products, finite sets, their cardinalities, segments, convex hulls and pointwise set addition. The paper supplies the mathematical definitions and the context for the conjecture.",
+        "domains": "The radius and cardinalities are natural numbers, which accommodate all permitted integer radii. The points, direction vectors and translations are integer pairs. Segments, Minkowski addition and the convex hull are formed in the real plane.",
+        "evidence": {
+          "audit_sha256": "0a38f98f88705410e2e349420745fe878c53547a5b9263366b60eaa4d82acdf5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "21cd02c1cccdee1a98cc9780c80c81e237e95b3e252eb180afe422e8c1d8a2dc"
+        },
+        "nonvacuity": "The core predicate explicitly requires a nonempty finite set. Corollary Five dot Three constructs a core from all the lattice points of the planar zonotope for each permitted radius, so the competitors form a nonempty class.",
+        "preparer": "site-publication-201b0c2d2dfcfbecb9062862ac7c72ce70c89e6e",
+        "reviewer": "site-review-2GmQYAnL-mirfI2x7zlzQUUXqXGEt194a__pWSWoHYU",
+        "source_sha256": "c468e10a28e76b4cee06c0ff50231d64af47d06d5cbe7d438e1965fb19fb956e",
+        "target_digest": "2b21b7d52a3875e2fac49e500b3b1fa617afe95e6ec1a7c42421aaf898cf3cd3"
+      },
       "source": {
         "authors": [
           "Navid Mehrdad"
@@ -34,7 +58,7 @@
         "revision": "201b0c2d2dfcfbecb9062862ac7c72ce70c89e6e",
         "sha256": "c468e10a28e76b4cee06c0ff50231d64af47d06d5cbe7d438e1965fb19fb956e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2b21b7d52a3875e2fac49e500b3b1fa617afe95e6ec1a7c42421aaf898cf3cd3"
     }
   }
